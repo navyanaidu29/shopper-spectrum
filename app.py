@@ -9,7 +9,7 @@ st.set_page_config(page_title="Shopper Spectrum", page_icon="🛒", layout="wide
 @st.cache_data
 def load_data():
     cols = ["InvoiceNo", "Description", "Quantity", "InvoiceDate", "UnitPrice", "CustomerID", "Country"]
-    df = pd.read_csv("online_retail.csv.gz.gz", usecols=cols, encoding="ISO-8859-1")
+    df = pd.read_csv("online_retail.csv.gz", usecols=cols, encoding="ISO-8859-1")
     df = df.dropna(subset=["CustomerID", "Description"])
     df = df[~df["InvoiceNo"].astype(str).str.startswith("C")]
     df = df[(df["Quantity"] > 0) & (df["UnitPrice"] > 0)]
